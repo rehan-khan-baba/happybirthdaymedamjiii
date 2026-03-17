@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday Alisha! 🎉❤️</title>
+  <style>
+    body { 
+      margin: 0; 
+      overflow: hidden; 
+      background: #000; 
+      font-family: 'Courier New', monospace; 
+    }
+    canvas { 
+      display: block; 
+    }
+    #overlay {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      color: #ff1493; /* Deep pink */
+      font-size: 8em;
+      font-weight: bold;
+      text-align: center;
+      text-shadow: 0 0 25px #ff69b4, 0 0 50px #ff1493;
+      opacity: 0;
+      transition: opacity 1.5s ease-in-out;
+      pointer-events: none;
+      line-height: 1.1;
+      z-index: 10;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="canvas"></canvas>
+  <div id="overlay"></div>
+
+  <script>
+    const canvas = document.getElementById('canvas');
+    const ctx = canvas.getContext('2d');
+    const overlay = document.getElementById('overlay');
+
+    // Resize canvas
+    function resize() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    resize();
+    window.addEventListener('resize', resize);
+
+    // Matrix characters
+    const chars = 'アァカサタナハマヤャラワガザダバパイィキシチニヒミリヰギジヂビピウゥクスツヌフムユュルグズブヅプエェケセテネヘメレヱゲゼデベペオォコソトノホモヨョロヲゴゾドボポヴッン0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+    const fontSize = 18;
+    const columns = canvas.width / fontSize;
+    const drops = new Array(Math.floor(columns)).fill(1);
+
+    function draw() {
+      ctx.fillStyle = 'rgba(0, 0, 0, 0.04)';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      ctx.font = fontSize + 'px monospace';
+
+      for (let i = 0; i < drops.length; i++) {
+        const text = chars[Math.floor(Math.random() * chars.length)];
+        // Mix green and pink for fun effect
+        ctx.fillStyle = Math.random() > 0.7 ? '#ff69b4' : '#0f0';
+        ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+
+        if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+          drops[i] = 0;
+        }
+        drops[i]++;
+      }
+    }
+
+    setInterval(draw, 40); // Smooth speed
+
+    // Countdown + Reveal sequence
+    const messages = ['3', '2', '1', 'HAPPY BIRTHDAY<br>ALISHA! ❤️'];
+    let index = 0;
+
+    function showNext() {
+      if (index < messages.length) {
+        overlay.innerHTML = messages[index];
+        overlay.style.opacity = '1';
+        overlay.style.fontSize = (index === 3) ? '6em' : '10em'; // Bigger for final
+
+        setTimeout(() => {
+          overlay.style.opacity = '0';
+          index++;
+          setTimeout(showNext, 2000); // Delay before next
+        }, 2500); // Show duration
+      }
+    }
+
+    // Start after 2 seconds (or on load)
+    setTimeout(showNext, 2000);
+  </script>
+</body>
+</html>
